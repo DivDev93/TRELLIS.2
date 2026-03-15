@@ -36,6 +36,11 @@ def __getattr__(name):
 
 
 def from_pretrained(path: str, **kwargs):
+
+    # BRAINDANCE FIX: Handle sub-repo paths to prevent 404s
+    if isinstance(path, str) and (path.startswith('ckpts/') or path.startswith('ss_')):
+        if 'microsoft' not in path: path = f'microsoft/TRELLIS.2-4B/{path}'
+        import os, json; from safetensors.torch import load_file
     """
     Load a model from a pretrained checkpoint.
 
